@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.idea/
+.jbeval/
+.venv/
+venv/
+data/extracted_raw/
+data/processed/
+data/*.zip

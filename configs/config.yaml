@@ -1,0 +1,46 @@
+# StyleRAG configuration — every experiment is reproducible from this file.
+
+seed: 42
+
+paths:
+  raw_csv: data/extracted_raw/influencers_data.csv
+  processed_dir: data/processed
+  results_dir: results
+
+data:
+  min_words: 15              # drop very short posts (link-only shares etc.)
+  max_words: 400
+  min_posts_per_creator: 150 # creators with fewer posts give an unreliable style profile
+  english_ascii_ratio: 0.85  # crude English filter (dataset is ~all English)
+
+topics:
+  n_topics: 15               # NMF topics over TF-IDF
+  max_features: 20000
+  top_words_per_topic: 3
+
+embeddings:
+  backend: auto              # auto | sbert | tfidf  (auto = sbert if installed, else tfidf)
+  sbert_model: sentence-transformers/all-MiniLM-L6-v2
+
+retrieval:
+  k_style: 3                 # exemplars from the target creator (carry STYLE)
+  k_content: 2               # exemplars from any creator on the topic (carry CONTENT)
+  candidate_pool: 60
+  # hybrid score = a*topic_sim + b*engagement + c*completeness  (then MMR re-ranking)
+  w_topic: 0.6
+  w_engagement: 0.3
+  w_complete: 0.1
+  mmr_lambda: 0.7            # 1.0 = pure relevance, 0.0 = pure diversity
+
+generation:
+  # Groq free/developer tier (Dec 2026): Llama models are Enterprise-only;
+  # use openai/gpt-oss-120b (best) or openai/gpt-oss-20b (faster, higher limits)
+  model: openai/gpt-oss-120b
+  temperature: 0.7
+  max_refine_iters: 2        # stylometry-guided self-refinement rounds
+  style_threshold: 0.70      # stop refining once style similarity >= this
+  max_copy_overlap: 0.35     # max 5-gram overlap with any exemplar (originality guard)
+
+evaluation:
+  test_size: 0.2
+  attribution_min_posts: 150

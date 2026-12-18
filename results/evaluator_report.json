@@ -1,0 +1,35 @@
+{
+  "corpus": {
+    "posts": 23491,
+    "creators": 43,
+    "topics": [
+      "Healthcare / Future / Medicine",
+      "Life / Things / Way",
+      "Markets / Stocks / Economy",
+      "Startup / Entrepreneurs / Mentoring",
+      "Work / Productivity / Home",
+      "Career / Leadership / Success",
+      "Marketing / Brand / Content",
+      "Health / Digital / Technologies",
+      "Business / Innovation / Entrepreneurship",
+      "Banking / India / Financial",
+      "China / Economy / Data",
+      "Book / Reading / Trauma",
+      "Cpa / Accounting / Tax",
+      "Management / Emotionalintelligence / Leadership",
+      "Abloy / Cliq / Security"
+    ],
+    "embedding_backend": "tfidf"
+  },
+  "attribution": {
+    "n_classes": 43,
+    "accuracy": 0.8678442221749308,
+    "macro_f1": 0.8490138915019977,
+    "top3_accuracy": 0.9359438178335816,
+    "chance_accuracy": 0.023255813953488372
+  },
+  "engagement": {
+    "spearman_rho": 0.26220026777906713,
+    "r2": 0.06722657902489915
+  }
+}
